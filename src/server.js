@@ -1,5 +1,6 @@
 import express from "express";
 import dotenv from "dotenv";
+import cors from "cors";
 
 import pool from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
@@ -8,6 +9,7 @@ dotenv.config();
 
 const app = express();
 
+app.use(cors({ origin: "*" }));
 app.use(express.json());
 
 app.get("/api/health", (req, res) => {
